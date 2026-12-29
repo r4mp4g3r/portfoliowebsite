@@ -16,7 +16,7 @@ import BackToTop from '../components/BackToTop';
 export default function Home() {
   return (
     <MotionProvider>
-    <main className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+    <main className="min-h-screen overflow-x-clip bg-gradient-to-b from-gray-900 to-black text-white">
       <ParticleBackground />
       <Navbar />
       <BackToTop />

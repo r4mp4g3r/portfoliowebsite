@@ -59,7 +59,7 @@ const skills = [
 ];
 
 const SkillEvidence = () => (
-  <section id="skills" className="scroll-mt-10 py-12 bg-gray-900/30">
+  <section id="skills" className="py-12 bg-gray-900/30">
     <div className="container mx-auto px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}

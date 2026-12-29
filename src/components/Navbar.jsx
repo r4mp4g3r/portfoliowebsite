@@ -1,11 +1,27 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pendingSection = useRef(null);
+
+  // Scroll once the menu has closed. Closing it mid-scroll cancels the scroll on phones.
+  const handleMenuClick = (e, href) => {
+    e.preventDefault();
+    pendingSection.current = href;
+    setIsMenuOpen(false);
+  };
+
+  const scrollToPendingSection = () => {
+    const href = pendingSection.current;
+    pendingSection.current = null;
+    if (!href) return;
+    document.querySelector(href)?.scrollIntoView();
+    window.history.pushState(null, '', href);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,7 +47,9 @@ const Navbar = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
       className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-gray-900/95 shadow-lg backdrop-blur-sm' : 'bg-transparent'
+        isMenuOpen
+          ? 'bg-gray-900 shadow-lg'
+          : isScrolled ? 'bg-gray-900/95 shadow-lg backdrop-blur-sm' : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4">
@@ -99,7 +117,9 @@ const Navbar = () => {
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-gray-300 hover:text-white"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            className="md:hidden p-2 -mr-2 text-gray-300 hover:text-white"
           >
             <svg
               className="w-6 h-6"
@@ -127,22 +147,22 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu */}
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={scrollToPendingSection}>
           {isMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden py-4"
+              className="md:hidden overflow-hidden"
             >
-              <div className="flex flex-col space-y-2">
+              <div className="flex flex-col space-y-2 pb-4">
                 {navItems.map((item) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
-                    className="px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-colors"
+                    className="px-4 py-3 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-colors"
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={(e) => handleMenuClick(e, item.href)}
                   >
                     {item.label}
                   </motion.a>

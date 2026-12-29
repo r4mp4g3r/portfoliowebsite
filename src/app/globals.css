@@ -24,6 +24,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section headings clear of the fixed menu bar */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
