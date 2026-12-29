@@ -15,8 +15,10 @@ const About = () => {
     achievements: [
       "Led teams of 5+ developers in multiple projects",
       "Improved model accuracies by 15-25% in professional settings",
-      "Contributed to open-source AI projects",
-      "Participated in Hackathons"
+      "Built the orchestrator for Jarvis, whose policy caught 94–100% of mistakes in offline tests",
+      "Trained a fake news detector that reached 86.85% F1",
+      "Cut compilation time by 15% in M-Labs' open-source NAC3 Python compiler",
+      "Competed in the VeChain x EasyA x BCG hackathon at Token2049 Singapore 2024"
     ],
     languages: {
       programming: [
@@ -112,7 +114,7 @@ const About = () => {
                       viewport={{ once: true }}
                       className="flex items-start text-gray-300"
                     >
-                      <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 mt-2"></span>
+                      <span className="w-2 h-2 bg-blue-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
                       {achievement}
                     </motion.li>
                   ))}
@@ -152,6 +154,7 @@ const About = () => {
                           key={index}
                           initial={{ opacity: 0, scale: 0.8 }}
                           whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
                           whileHover={{ scale: 1.05 }}
                           transition={{ delay: index * 0.1 }}
                           className="px-3 py-1 text-sm bg-gray-700/30 text-gray-300 rounded-md hover:bg-gray-700/50 transition-all cursor-default"
@@ -191,6 +194,7 @@ const About = () => {
                               key={index}
                               initial={{ opacity: 0, scale: 0.8 }}
                               whileInView={{ opacity: 1, scale: 1 }}
+                              viewport={{ once: true }}
                               whileHover={{ scale: 1.05 }}
                               transition={{ delay: index * 0.1 }}
                               className="px-3 py-1 text-sm bg-green-500/10 text-green-400 rounded-md border border-green-500/20 hover:bg-green-500/20 transition-all cursor-default"
@@ -211,6 +215,7 @@ const About = () => {
                               key={index}
                               initial={{ opacity: 0, scale: 0.8 }}
                               whileInView={{ opacity: 1, scale: 1 }}
+                              viewport={{ once: true }}
                               whileHover={{ scale: 1.05 }}
                               transition={{ delay: index * 0.1 }}
                               className="px-3 py-1 text-sm bg-gray-700/30 text-gray-400 rounded-md hover:bg-gray-700/40 transition-all cursor-default"

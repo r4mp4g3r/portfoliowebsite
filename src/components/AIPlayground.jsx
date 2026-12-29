@@ -2,11 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
-import * as tf from '@tensorflow/tfjs';
-import * as cocoSsd from '@tensorflow-models/coco-ssd';
 
-// Initialize TensorFlow.js
-tf.setBackend('webgl');
+const SUGGESTED_QUESTIONS = [
+  "What's your thesis about?",
+  "How does Jarvis work?",
+  "What did you build at Zavior?"
+];
 
 const AgentSteps = ({ steps }) => (
   <ul className="mb-2 space-y-1 text-xs text-blue-300">
@@ -31,6 +32,7 @@ const AIPlayground = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [liveSteps, setLiveSteps] = useState([]);
   const [error, setError] = useState(null);
+  const [cameraError, setCameraError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [detections, setDetections] = useState([]);
   const videoRef = useRef(null);
@@ -40,9 +42,15 @@ const AIPlayground = () => {
   const startObjectDetection = async () => {
     console.log('1. Starting object detection...');
     setIsLoading(true);
+    setCameraError(null);
     setActiveDemo('objectDetection');
     
     try {
+      // Downloaded only when someone starts the demo, to keep the page light
+      const [tf, cocoSsd] = await Promise.all([
+        import('@tensorflow/tfjs'),
+        import('@tensorflow-models/coco-ssd')
+      ]);
       await tf.ready();
       console.log('2. TensorFlow.js initialized');
 
@@ -141,7 +149,9 @@ const AIPlayground = () => {
     } catch (error) {
       console.error('Error in object detection:', error);
       setIsLoading(false);
-      setError('Failed to start camera. Please ensure camera permissions are granted.');
+      videoRef.current?.srcObject?.getTracks().forEach(track => track.stop());
+      setActiveDemo(null);
+      setCameraError('The demo could not start. Check that the camera is allowed and try again.');
     }
   };
 
@@ -156,11 +166,10 @@ const AIPlayground = () => {
   };
 
   // Send the conversation to the agent and show each step as it arrives
-  const handleChat = async (e) => {
-    e.preventDefault();
-    if (!userInput.trim() || isTyping) return;
+  const sendMessage = async (text) => {
+    if (!text.trim() || isTyping) return;
 
-    const history = [...chatMessages, { role: 'user', content: userInput.trim() }];
+    const history = [...chatMessages, { role: 'user', content: text.trim() }];
     setChatMessages(history);
     setUserInput('');
     setError(null);
@@ -216,9 +225,14 @@ const AIPlayground = () => {
     }
   };
 
+  const handleChat = (e) => {
+    e.preventDefault();
+    sendMessage(userInput);
+  };
+
   // Add useEffect to scroll when messages change
   useEffect(() => {
-    scrollToBottom();
+    if (chatMessages.length > 1) scrollToBottom();
   }, [chatMessages, liveSteps, error]);
 
   return (
@@ -238,13 +252,14 @@ const AIPlayground = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Object Detection Demo */}
             <motion.div
-              className="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800/70 transition-all shadow-lg hover:shadow-xl border border-gray-700/50"
+              className="bg-gray-800/50 p-5 sm:p-8 rounded-xl hover:bg-gray-800/70 transition-all shadow-lg hover:shadow-xl border border-gray-700/50"
               whileHover={{ scale: 1.02 }}
             >
               <h3 className="text-2xl font-bold mb-4 text-blue-500">Live Object Detection</h3>
               <p className="text-gray-400 mb-6 leading-relaxed">
                 Experience real-time object detection using your camera
               </p>
+              {cameraError && <p role="alert" className="text-red-300 mb-4">{cameraError}</p>}
               {activeDemo !== 'objectDetection' ? (
                 <motion.button
                   onClick={startObjectDetection}
@@ -295,7 +310,7 @@ const AIPlayground = () => {
 
             {/* AI Assistant Demo */}
             <motion.div
-              className="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800/70 transition-all shadow-lg hover:shadow-xl border border-gray-700/50"
+              className="bg-gray-800/50 p-5 sm:p-8 rounded-xl hover:bg-gray-800/70 transition-all shadow-lg hover:shadow-xl border border-gray-700/50"
               whileHover={{ scale: 1.02 }}
             >
               <h3 className="text-2xl font-bold mb-4 text-blue-500">AI Assistant</h3>
@@ -317,7 +332,7 @@ const AIPlayground = () => {
                     }`}
                   >
                     <div
-                      className={`max-w-[80%] rounded-2xl p-4 ${
+                      className={`max-w-[90%] sm:max-w-[80%] rounded-2xl p-4 ${
                         msg.role === 'user'
                           ? 'bg-blue-600 text-white'
                           : 'bg-gray-700/70 text-gray-200'
@@ -328,6 +343,20 @@ const AIPlayground = () => {
                     </div>
                   </motion.div>
                 ))}
+                {chatMessages.length === 1 && (
+                  <div className="flex flex-wrap gap-2">
+                    {SUGGESTED_QUESTIONS.map(question => (
+                      <button
+                        key={question}
+                        type="button"
+                        onClick={() => sendMessage(question)}
+                        className="px-4 py-2 text-sm text-left rounded-full border border-blue-500/50 text-blue-300 hover:bg-blue-500/20"
+                      >
+                        {question}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {error && (
                   <motion.div
                     className="flex justify-start"
@@ -367,13 +396,13 @@ const AIPlayground = () => {
                   maxLength={1000}
                   aria-label="Message the AI assistant"
                   placeholder="Ask me anything..."
-                  className="flex-1 min-w-0 px-6 py-3 bg-gray-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-600/50"
+                  className="flex-1 min-w-0 px-4 sm:px-6 py-3 bg-gray-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-600/50"
                   whileFocus={{ scale: 1.01 }}
                 />
                 <motion.button
                   type="submit"
                   disabled={isTyping || !userInput.trim()}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center gap-2"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-6 py-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center gap-2"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >

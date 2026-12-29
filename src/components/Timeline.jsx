@@ -121,9 +121,9 @@ const Timeline = () => {
           
           <div className="relative">
             {/* Vertical line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-blue-500/20" />
+            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-blue-500/20" />
             
-            <div className="space-y-12">
+            <div className="space-y-6 md:space-y-12">
               {experiences.map((exp, index) => (
                 <motion.div
                   key={index}
@@ -133,7 +133,7 @@ const Timeline = () => {
                   viewport={{ once: true }}
                   className="relative"
                 >
-                  <div className={`flex items-center justify-center mb-8 ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
+                  <div className={`flex items-center justify-center md:mb-8 ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
                     <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
                       <div className="bg-gray-800/50 p-6 rounded-lg hover:bg-gray-800/70 transition-all">
                         <span className="text-blue-500 font-semibold">{exp.date}</span>
@@ -172,7 +172,7 @@ const Timeline = () => {
                   </div>
                   
                   {/* Timeline dot */}
-                  <div className="absolute left-1/2 top-6 transform -translate-x-1/2">
+                  <div className="hidden md:block absolute left-1/2 top-6 transform -translate-x-1/2">
                     <motion.div
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}

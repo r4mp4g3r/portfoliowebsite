@@ -63,9 +63,9 @@ const Contact = () => {
             Feel free to reach out for collaborations or just a friendly hello
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Contact Information */}
-            <div className="bg-gray-800/50 p-8 rounded-lg">
+            <div className="bg-gray-800/50 p-5 sm:p-8 rounded-lg">
               <h3 className="text-2xl font-semibold mb-8 text-blue-500 text-center">Contact Information</h3>
               <div className="space-y-6">
                 {/* Contact Details Grid */}
@@ -131,7 +131,7 @@ const Contact = () => {
                 {/* Professional Profiles */}
                 <div className="pt-8 border-t border-gray-700">
                   <h4 className="text-lg font-semibold mb-4 text-center">Professional Profiles</h4>
-                  <div className="flex justify-center space-x-4">
+                  <div className="flex flex-wrap justify-center gap-4">
                     <motion.a
                       href="https://linkedin.com/in/pachigulla-ramtej/"
                       target="_blank"
@@ -164,7 +164,7 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-gray-800/50 p-6 rounded-lg">
+            <div className="bg-gray-800/50 p-5 sm:p-6 rounded-lg">
               <h3 className="text-2xl font-semibold mb-6 text-blue-500">Send a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>

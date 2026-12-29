@@ -17,7 +17,7 @@ const Footer = () => {
         >
           <div className="text-center">
             <h3 className="text-xl font-bold text-blue-500">Pachigulla Ramtej</h3>
-            <p className="text-gray-400">AI/ML Developer & Full Stack Engineer</p>
+            <p className="text-gray-400">AI/ML Engineer, Agentic AI</p>
           </div>
 
           <div className="flex space-x-6">

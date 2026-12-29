@@ -11,6 +11,7 @@ const ParticleBackground = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -60,7 +61,7 @@ const ParticleBackground = () => {
         ctx.fill();
       });
 
-      animationFrameId = requestAnimationFrame(animate);
+      if (!reducedMotion) animationFrameId = requestAnimationFrame(animate);
     };
 
     const handleMouseMove = (e) => {

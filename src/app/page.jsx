@@ -1,3 +1,4 @@
+import MotionProvider from '../components/MotionProvider';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Projects from '../components/Projects';
@@ -14,6 +15,7 @@ import BackToTop from '../components/BackToTop';
 
 export default function Home() {
   return (
+    <MotionProvider>
     <main className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
       <ParticleBackground />
       <Navbar />
@@ -42,5 +44,6 @@ export default function Home() {
       </SectionTransition>
       <Footer />
     </main>
+    </MotionProvider>
   );
 } 
