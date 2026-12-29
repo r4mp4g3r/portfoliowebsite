@@ -38,7 +38,7 @@ const Footer = () => {
               GitHub
             </a>
             <a
-              href="mailto:ram.pachi.tej@gmail.com"
+              href="mailto:ramtejp2000@gmail.com"
               className="text-gray-400 hover:text-blue-500 transition-colors"
             >
               Email

@@ -18,7 +18,7 @@ const SkillsNetwork = () => {
     },
     aiml: {
       name: "AI/ML Tools",
-      items: ["TensorFlow", "PyTorch", "OpenCV", "Scikit-learn", "YOLO"],
+      items: ["TensorFlow", "PyTorch", "OpenCV", "Scikit-learn", "YOLO", "RAG", "Prompt Engineering", "Azure AI", "Claude MCP"],
       color: "#F59E0B"
     },
     webdev: {
@@ -30,7 +30,7 @@ const SkillsNetwork = () => {
 
   const devopsTools = {
     name: "DevOps & Tools",
-    items: ["Git", "Docker", "AWS", "GCP", "Figma", "Jira"],
+    items: ["Git", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Figma", "Jira", "Cursor", "Codex"],
     color: "#8B5CF6"
   };
 

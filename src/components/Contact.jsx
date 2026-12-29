@@ -33,7 +33,7 @@ const Contact = () => {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
-          to_email: 'ram.pachi.tej@gmail.com', // Updated email
+          to_email: 'ramtejp2000@gmail.com',
         },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       );
@@ -83,10 +83,10 @@ const Contact = () => {
                     </div>
                     <h4 className="text-lg font-semibold mb-2">Email</h4>
                     <a 
-                      href="mailto:ram.pachi.tej@gmail.com"
+                      href="mailto:ramtejp2000@gmail.com"
                       className="text-gray-400 hover:text-blue-500 transition-colors"
                     >
-                      ram.pachi.tej@gmail.com
+                      ramtejp2000@gmail.com
                     </a>
                   </div>
 
@@ -103,10 +103,10 @@ const Contact = () => {
                     </div>
                     <h4 className="text-lg font-semibold mb-2">Phone</h4>
                     <a 
-                      href="tel:+6596327320"
+                      href="tel:+46769740248"
                       className="text-gray-400 hover:text-blue-500 transition-colors"
                     >
-                      +65 9632 7320
+                      +46 769 740 248
                     </a>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ const Contact = () => {
                     </svg>
                   </div>
                   <h4 className="text-lg font-semibold mb-2">Location</h4>
-                  <p className="text-gray-400">Singapore</p>
+                  <p className="text-gray-400">Linköping, Sweden</p>
                 </div>
 
                 {/* Professional Profiles */}

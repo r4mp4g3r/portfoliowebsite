@@ -4,29 +4,11 @@ import { motion } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 import * as tf from '@tensorflow/tfjs';
 import * as cocoSsd from '@tensorflow-models/coco-ssd';
-import OpenAI from 'openai';
-import { personalData } from '../data/personalData';
-import { linkedinData } from '../data/linkedinData';
 
 // Initialize TensorFlow.js
 tf.setBackend('webgl');
 
-const createOpenAIClient = () => {
-  const apiKey = process.env.NEXT_PUBLIC_OPENAI_API_KEY;
-  if (!apiKey) {
-    console.error('OpenAI API key is missing');
-    return null;
-  }
-  return new OpenAI({
-    apiKey: apiKey,
-    dangerouslyAllowBrowser: true
-  });
-};
-
-const openai = createOpenAIClient();
-
 const AIPlayground = () => {
-  const [githubData, setGithubData] = useState(null);
   const [activeDemo, setActiveDemo] = useState(null);
   const [chatMessages, setChatMessages] = useState([
     { 
@@ -42,67 +24,6 @@ const AIPlayground = () => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const chatContainerRef = useRef(null);
-
-  // Fetch GitHub data
-  useEffect(() => {
-    const fetchGithubData = async () => {
-      try {
-        const userResponse = await fetch('https://api.github.com/users/r4mp4g3r');
-        const userData = await userResponse.json();
-
-        const reposResponse = await fetch('https://api.github.com/users/r4mp4g3r/repos');
-        const reposData = await reposResponse.json();
-
-        const dataAutoResponse = await fetch('https://api.github.com/repos/r4mp4g3r/dataauto');
-        const dataAutoData = await dataAutoResponse.json();
-
-        setGithubData({
-          profile: userData,
-          repositories: reposData,
-          dataAuto: dataAutoData
-        });
-      } catch (error) {
-        console.error('Error fetching GitHub data:', error);
-      }
-    };
-
-    fetchGithubData();
-  }, []);
-
-  // Get system prompt with GitHub and LinkedIn data
-  const getSystemPrompt = () => {
-    let prompt = `You are an AI assistant for Pachigulla Ramtej's portfolio website. You should act as Pachigulla Ramtej (or Ram for short) himself, speaking in first person.
-
-Here's my comprehensive background that you MUST use when responding:
-
-${JSON.stringify(personalData, null, 2)}`;
-
-    if (githubData) {
-      prompt += `\n\nGitHub Information:
-      Repository: DataAuto (${githubData.dataAuto?.html_url})
-      Description: ${githubData.dataAuto?.description}
-      Stars: ${githubData.dataAuto?.stargazers_count}
-      Language: ${githubData.dataAuto?.language}
-      Topics: ${githubData.dataAuto?.topics?.join(', ')}
-      
-      Other Repositories: ${githubData.repositories?.map(repo => repo.name).join(', ')}
-      
-      Total Public Repositories: ${githubData.profile?.public_repos}
-      GitHub Bio: ${githubData.profile?.bio}`;
-    }
-
-    prompt += `\n\nLinkedIn Information:
-    Profile: ${linkedinData.profile.url}
-    Headline: ${linkedinData.profile.headline}
-    Summary: ${linkedinData.profile.summary}
-    
-    Recommendations:
-    ${linkedinData.profile.recommendations.map(rec => `- ${rec.text}`).join('\n')}
-    
-    IMPORTANT: My name is Pachigulla Ramtej, not Ramtej Pachigulla. You can refer to me as Pachigulla Ramtej or Ram for short.`;
-
-    return prompt;
-  };
 
   const startObjectDetection = async () => {
     console.log('1. Starting object detection...');
@@ -237,19 +158,17 @@ ${JSON.stringify(personalData, null, 2)}`;
     scrollToBottom();
 
     try {
-      if (!openai) {
-        throw new Error('AI assistant is not configured (missing API key).');
-      }
-      const completion = await openai.chat.completions.create({
-        model: "gpt-3.5-turbo-0125",
-        messages: [
-          { role: "system", content: getSystemPrompt() },
-          { role: "user", content: userInput }
-        ]
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: newMessage.content })
       });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to get response. Please try again.');
+      }
 
-      const aiResponse = completion.choices[0].message.content;
-      setChatMessages(prev => [...prev, { role: 'assistant', content: aiResponse }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
       
       // Scroll after AI response
       scrollToBottom();

@@ -3,25 +3,27 @@ export const personalData = {
   links: {
     github: "https://github.com/r4mp4g3r",
     linkedin: "https://linkedin.com/in/pachigulla-ramtej/",
-    email: "ram.pachi.tej@gmail.com",
-    phone: "+65 9632 7320"
+    email: "ramtejp2000@gmail.com",
+    phone: "+46 769 740 248",
+    location: "Linköping, Sweden"
   },
 
   // Your complete resume content
   resume: `
 Pachigulla Ramtej
-RAMTEJ001@e.ntu.edu.sg | +65 9632 7320 | Singaporean
+ramtejp2000@gmail.com | +46 769 740 248 | Linköping, Sweden | Singaporean
 linkedin.com/in/pachigulla-ramtej/
 English, Telugu, Hindi, Swedish, Malay
 
-CURRENT STATUS: Second-year Master's in Computer Science student at Linköping University (LiU), Sweden, specializing in AI/ML, and a LiU International Scholar. This is my current, most up-to-date status — I am no longer a student at NTU (I graduated from NTU in Jun 2025) and the "Semester Exchange" entry below is from an earlier, separate, and now-completed exchange in 2024, not my current program.
+CURRENT STATUS: Second-year Master's in Computer Science student at Linköping University (LiU), Sweden, specializing in AI/ML, and a LiU International Scholar. From January 2027 I am doing my master's thesis with Ericsson AB. This is my current, most up-to-date status — I am no longer a student at NTU (I graduated from NTU in Jun 2025) and the "Semester Exchange" entry below is from an earlier, separate, and now-completed exchange in 2024, not my current program.
 
 EDUCATION
-LINKÖPING UNIVERSITY, SWEDEN Aug 2025 – Current
+LINKÖPING UNIVERSITY, SWEDEN Aug 2025 – Jun 2027 (expected)
 Master's in Computer Science
 • LiU International Scholar
 • Specialisation – Artificial Intelligence / AI-ML
 • Relevant Coursework – Advanced Machine Learning, Deep Learning, Neural Networks and Learning Systems
+• Associations – Human Resource Manager, ESN Linköping 2026/27
 
 NANYANG TECHNOLOGICAL UNIVERSITY, SINGAPORE Aug 2021 – Jun 2025
 Bachelor of Computing (Honours), Computer Science
@@ -55,13 +57,18 @@ LINKÖPING UNIVERSITY, SWEDEN • Semester Exchange Jan 2024 – Jun 2024
 • Relevant Coursework – Natural Language Processing, Advanced Software Engineering
 
 PROFESSIONAL EXPERIENCE
+Ericsson AB From Jan 2027
+Master's Thesis Student, AI
+• Thesis: "Where Safety Comes From in CPU-Only On-Premises AI Agents"
+• Investigating software guardrails, model sizing, and numerical precision to balance safety with CPU-only inference latency
+
 Outby AB Mar 2026 – Current
 Software Engineer Intern
 • Led end-to-end integration of printers via Server Direct Print (SDP), enabling automatic receipt printing
 • Built full-stack admin tooling (Django API + React) and field setup documentation
 • Resolved customer support tickets and improved admin UX flows for the company's platform
 
-Zavior Pte. Ltd. Jul 2024 – Current
+Zavior Pte. Ltd. Jul 2025 – Current
 Product Management Intern
 • Designed and built agentic AI workflows to automate multi-step user tasks and internal operational processes
 • Built and iterated on full-stack (frontend and backend) product features based on product analytics and direct user feedback
@@ -73,9 +80,10 @@ Teaching Assistant, Machine Learning
 • Graded assignments and provided constructive feedback to improve student learning outcomes
 
 M-LABS Pte. Ltd. Dec 2024 – May 2025
-Software Development Intern
+Software Developer
 • Developed and enhanced ARTIQ, an open-source control compiler for quantum physics experiments
-• Improved NAC3 by adding new features to speed up Python compilation
+• Improved the NAC3 Python compilation pipeline, reducing compilation time by 15%
+• Implemented unit and integration tests to ensure compiler reliability and performance
 • Documented the codebase for the ease of users and developers
 
 Innova8s Pte. Ltd. Aug 2024 – Sept 2024
@@ -129,9 +137,10 @@ BG Consultancy Pte Ltd Admin Dec 2018 – Feb 2019
 • Created a workflow using VBA
 
 SKILLS
-• Software Skills: Python, C++, JavaScript, NodeJS, React, MongoDB, MySQL, HTML, CSS, TensorFlow,
+• AI/ML & GenAI: Deep Learning, NLP, Agentic AI Workflows, Prompt Engineering, RAG (Retrieval-Augmented Generation), Azure AI, Claude MCP, Cursor, Codex
+• Software Skills: Python, C++, JavaScript, NodeJS, React, React Native, MongoDB, MySQL, HTML, CSS, TensorFlow,
 OpenCV, MATLAB
-• IT Skills: Microsoft Office (Word, Excel, PowerPoint, Outlook & Teams), Figma, Jira, Docker
+• IT Skills: Microsoft Office (Word, Excel, PowerPoint, Outlook & Teams), Figma, Jira, Git, Docker, Kubernetes, Azure, AWS, GCP
 • Transferrable Skills: Leadership, Teamwork, Communication, Attention to detail, Decision making,
 Project Management
 • Language: Proficient in English and Hindi, Basic in Malay and Swedish

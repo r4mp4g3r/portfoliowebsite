@@ -3,6 +3,16 @@ import { motion } from 'framer-motion';
 
 const experiences = [
   {
+    date: "From Jan 2027",
+    company: "Ericsson AB",
+    role: "Master's Thesis Student, AI",
+    points: [
+      "Thesis: \"Where Safety Comes From in CPU-Only On-Premises AI Agents\"",
+      "Investigating software guardrails, model sizing, and numerical precision to balance safety with CPU-only inference latency"
+    ],
+    tech: ["AI Agents", "AI Safety", "Guardrails", "CPU Inference"]
+  },
+  {
     date: "Mar 2026 - Present",
     company: "Outby AB",
     role: "Software Engineer Intern",
@@ -14,7 +24,7 @@ const experiences = [
     tech: ["Django", "React", "Full-Stack Development", "Customer Support"]
   },
   {
-    date: "Jul 2024 - Present",
+    date: "Jul 2025 - Present",
     company: "Zavior Pte. Ltd.",
     role: "Product Management Intern",
     points: [
@@ -36,11 +46,12 @@ const experiences = [
   },
   {
     date: "Dec 2024 - May 2025",
-    company: "M-Labs Pte. Ltd",
-    role: "Software Developer Intern",
+    company: "M-Labs Pte. Ltd.",
+    role: "Software Developer",
     points: [
       "Developed and enhanced ARTIQ, an open-source control compiler for quantum physics experiments",
-      "Improved NAC3 by adding new features to speed up Python compilation",
+      "Improved the NAC3 Python compilation pipeline, reducing compilation time by 15%",
+      "Implemented unit and integration tests to ensure compiler reliability and performance",
       "Documented the codebase for the ease of users and developers"
     ],
     tech: ["Rust", "Python", "Software Development", "Compiler Optimisation", "NixOS", "Git"]
