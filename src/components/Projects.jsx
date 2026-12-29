@@ -1,56 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-
-const projects = [
-{
-    title: "Integrating Sketch-based Animation and Realistic Colourisation with User-Driven Prompts",
-    description: "Final Year Project developing an AI-powered tool that transforms sketches and textual descriptions into colorized animations.",
-    tech: ["Python", "TensorFlow", "GANs", "NLP", "PyTorch"],
-    type: "AI/ML",
-    status: "Completed"
-    } ,
- 
- {
-    title: "DataAuto",
-    description: "An open-source tool for automating data analysis tasks, featuring automated EDA, visualization, ML model training, and report generation.",
-    tech: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Plotly", "Streamlit"],
-    type: "Data Science",
-    link: "https://github.com/r4mp4g3r/dataauto",
-    highlights: [
-      "Automated data loading & preprocessing",
-      "Interactive visualizations & dashboards",
-      "ML model training & evaluation",
-      "Task scheduling & automation",
-      "Cloud service integrations"
-    ]
-  },
-  ,
-  {
-    title: "Amend.id",
-    description: "Full-stack web application with responsive design, user authentication, and database integration.",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "HTML5", "CSS3", "Figma"],
-    type: "Web Development",
-    link: "https://home.amend.id",
-    highlights: [
-      "Built responsive UI from Figma designs",
-      "Implemented RESTful APIs",
-      "Optimized MongoDB queries"
-    ]
-  },
-  {
-    title: "OpenGL Traffic Flow Simulation",
-    description: "3D traffic simulation with realistic physics and user controls.",
-    tech: ["C++", "OpenGL", "GLFW", "GLM"],
-    type: "Computer Graphics",
-    highlights: [
-      "Vehicle movement algorithms",
-      "Traffic signal system",
-      "Collision detection",
-      "3D environment rendering"
-    ]
-  }
-];
+import { projects } from '../data/projects';
 
 const ProjectCard = ({ project, index }) => {
   return (
@@ -100,7 +51,7 @@ const ProjectCard = ({ project, index }) => {
                 project.title
               )}
             </h3>
-            <span className="px-3 py-1 text-sm rounded-full bg-blue-500/20 text-blue-400">
+            <span className="px-3 py-1 text-sm rounded-full bg-blue-500/20 text-blue-400 whitespace-nowrap ml-3">
               {project.type}
             </span>
           </div>
@@ -156,7 +107,7 @@ const Projects = () => {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {projects.map((project, index) => (
-              <ProjectCard key={index} project={project} index={index} />
+              <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
         </motion.div>

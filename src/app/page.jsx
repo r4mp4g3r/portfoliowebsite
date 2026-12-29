@@ -8,7 +8,7 @@ import Navbar from '../components/Navbar';
 import ParticleBackground from '../components/ParticleBackground';
 import Timeline from '../components/Timeline';
 import SkillsNetwork from '../components/SkillsNetwork';
-import SkillBars from '../components/SkillBars';
+import SkillEvidence from '../components/SkillEvidence';
 import SectionTransition from '../components/SectionTransition';
 import BackToTop from '../components/BackToTop';
 
@@ -26,7 +26,7 @@ export default function Home() {
         <Timeline />
       </SectionTransition>
       <SectionTransition>
-        <SkillBars />
+        <SkillEvidence />
       </SectionTransition>
       <SectionTransition>
         <SkillsNetwork />

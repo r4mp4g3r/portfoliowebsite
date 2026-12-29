@@ -8,6 +8,17 @@ import * as cocoSsd from '@tensorflow-models/coco-ssd';
 // Initialize TensorFlow.js
 tf.setBackend('webgl');
 
+const AgentSteps = ({ steps }) => (
+  <ul className="mb-2 space-y-1 text-xs text-blue-300">
+    {steps.map((step, i) => (
+      <li key={i} className="flex items-start gap-2">
+        <span aria-hidden="true">✓</span>
+        <span>{step}</span>
+      </li>
+    ))}
+  </ul>
+);
+
 const AIPlayground = () => {
   const [activeDemo, setActiveDemo] = useState(null);
   const [chatMessages, setChatMessages] = useState([
@@ -18,6 +29,7 @@ const AIPlayground = () => {
   ]);
   const [userInput, setUserInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [liveSteps, setLiveSteps] = useState([]);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [detections, setDetections] = useState([]);
@@ -143,39 +155,63 @@ const AIPlayground = () => {
     }
   };
 
-  // Update handleChat function
+  // Send the conversation to the agent and show each step as it arrives
   const handleChat = async (e) => {
     e.preventDefault();
-    if (!userInput.trim()) return;
+    if (!userInput.trim() || isTyping) return;
 
-    const newMessage = { role: 'user', content: userInput };
-    setChatMessages(prev => [...prev, newMessage]);
+    const history = [...chatMessages, { role: 'user', content: userInput.trim() }];
+    setChatMessages(history);
     setUserInput('');
     setError(null);
+    setLiveSteps([]);
     setIsTyping(true);
-    
-    // Scroll after user message
-    scrollToBottom();
+
+    const steps = [];
+    let answered = false;
+    const handleEvent = (event) => {
+      if (event.type === 'step') {
+        steps.push(event.label);
+        setLiveSteps([...steps]);
+      } else if (event.type === 'reply') {
+        answered = true;
+        setLiveSteps([]);
+        setChatMessages(prev => [...prev, { role: 'assistant', content: event.content, steps }]);
+      } else if (event.type === 'error') {
+        throw new Error(event.message);
+      }
+    };
 
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: newMessage.content })
+        body: JSON.stringify({
+          messages: history.slice(-10).map(({ role, content }) => ({ role, content }))
+        })
       });
-      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
         throw new Error(data.error || 'Failed to get response. Please try again.');
       }
 
-      setChatMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
-      
-      // Scroll after AI response
-      scrollToBottom();
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+        lines.filter(Boolean).forEach(line => handleEvent(JSON.parse(line)));
+      }
+      if (!answered) throw new Error('Failed to get response. Please try again.');
     } catch (error) {
       console.error('Error:', error);
       setError(error.message || 'Failed to get response. Please try again.');
     } finally {
+      setLiveSteps([]);
       setIsTyping(false);
     }
   };
@@ -183,7 +219,7 @@ const AIPlayground = () => {
   // Add useEffect to scroll when messages change
   useEffect(() => {
     scrollToBottom();
-  }, [chatMessages]);
+  }, [chatMessages, liveSteps, error]);
 
   return (
     <section id="ai-playground" className="py-20">
@@ -199,7 +235,7 @@ const AIPlayground = () => {
             Experience my love for AI here in real-time
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Object Detection Demo */}
             <motion.div
               className="bg-gray-800/50 p-8 rounded-xl hover:bg-gray-800/70 transition-all shadow-lg hover:shadow-xl border border-gray-700/50"
@@ -264,7 +300,7 @@ const AIPlayground = () => {
             >
               <h3 className="text-2xl font-bold mb-4 text-blue-500">AI Assistant</h3>
               <p className="text-gray-400 mb-6 leading-relaxed">
-                Chat with an AI trained on my experience and background.
+                An AI agent that looks things up in my projects, resume and GitHub, and shows each step.
               </p>
               <div 
                 ref={chatContainerRef}
@@ -287,7 +323,8 @@ const AIPlayground = () => {
                           : 'bg-gray-700/70 text-gray-200'
                       }`}
                     >
-                      {msg.content}
+                      {msg.steps?.length > 0 && <AgentSteps steps={msg.steps} />}
+                      <div className="whitespace-pre-wrap break-words">{msg.content}</div>
                     </div>
                   </motion.div>
                 ))}
@@ -301,6 +338,11 @@ const AIPlayground = () => {
                       {error}
                     </div>
                   </motion.div>
+                )}
+                {liveSteps.length > 0 && (
+                  <div className="max-w-[80%] rounded-2xl p-4 bg-gray-700/40">
+                    <AgentSteps steps={liveSteps} />
+                  </div>
                 )}
                 {isTyping && (
                   <motion.div 
@@ -322,8 +364,10 @@ const AIPlayground = () => {
                   type="text"
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
+                  maxLength={1000}
+                  aria-label="Message the AI assistant"
                   placeholder="Ask me anything..."
-                  className="flex-1 px-6 py-3 bg-gray-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-600/50"
+                  className="flex-1 min-w-0 px-6 py-3 bg-gray-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-600/50"
                   whileFocus={{ scale: 1.01 }}
                 />
                 <motion.button

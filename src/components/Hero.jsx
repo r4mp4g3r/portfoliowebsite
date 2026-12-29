@@ -35,7 +35,7 @@ const Hero = () => {
             <p className="mt-4 text-lg text-gray-400">
               Master's in Computer Science Student specializing in AI/ML at Linköping University
             </p>
-            <div className="mt-6 space-x-4">
+            <div className="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
               <a
                 href="#contact"
                 className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-medium inline-block"
@@ -49,6 +49,13 @@ const Hero = () => {
                 className="border border-white hover:bg-white hover:text-black px-6 py-3 rounded-full font-medium inline-block"
               >
                 View GitHub
+              </a>
+              <a
+                href="/Ramtej_Pachigulla_Resume.pdf"
+                download
+                className="border border-white hover:bg-white hover:text-black px-6 py-3 rounded-full font-medium inline-block"
+              >
+                Download Resume
               </a>
             </div>
           </motion.div>
